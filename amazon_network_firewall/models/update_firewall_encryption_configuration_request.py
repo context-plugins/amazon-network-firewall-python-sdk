@@ -1,0 +1,32 @@
+from __future__ import annotations
+
+from pydantic import Field
+from typing_extensions import NotRequired, TypedDict
+
+from ..core import UNSET, Optional, SdkBaseModel
+from .encryption_configuration import EncryptionConfiguration, EncryptionConfigurationDict
+
+
+class UpdateFirewallEncryptionConfigurationRequest(SdkBaseModel):
+    update_token: Optional[str] = Field(default=UNSET, alias="UpdateToken")
+    """An optional token that you can use for optimistic locking. Network Firewall returns a token to your requests that
+    access the firewall. The token marks the state of the firewall resource at the time of the request. To make an
+    unconditional change to the firewall, omit the token in your update request. Without the token, Network Firewall
+    performs your updates regardless of whether the firewall has changed since you last retrieved it. To make a
+    conditional change to the firewall, provide the token in your update request. Network Firewall uses the token to
+    ensure that the firewall hasn't changed s"""
+
+    firewall_arn: Optional[str] = Field(default=UNSET, alias="FirewallArn")
+    """The Amazon Resource Name (ARN) of the firewall."""
+
+    firewall_name: Optional[str] = Field(default=UNSET, alias="FirewallName")
+    """The descriptive name of the firewall. You can't change the name of a firewall after you create it."""
+
+    encryption_configuration: Optional[EncryptionConfiguration] = Field(default=UNSET, alias="EncryptionConfiguration")
+
+
+class UpdateFirewallEncryptionConfigurationRequestDict(TypedDict):
+    update_token: NotRequired[str]
+    firewall_arn: NotRequired[str]
+    firewall_name: NotRequired[str]
+    encryption_configuration: NotRequired[EncryptionConfigurationDict]
